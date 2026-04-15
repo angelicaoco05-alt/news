@@ -1,0 +1,65 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+header {
+  background: #0a3d62;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+nav {
+  background: #333;
+  overflow: hidden;
+}
+
+nav a {
+  float: left;
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #575757;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+.ticker {
+  background:red;
+  color:white;
+  padding:8px;
+  overflow:hidden;
+  white-space:nowrap;
+  font-weight:bold;
+}
+
+.ticker span {
+  display:inline-block;
+  padding-left:100%;
+  animation: scroll 12s linear infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PH News Today</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#eef2f7; }
+header { background:#0a3d62; color:white; padding:15px; text-align:center; font-size:28px; font-weight:bold; }
+
+nav {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  background:#1e272e;
+}
+nav a { color:white; padding:12px 16px; cursor:pointer; text-decoration:none; }
+nav a:hover { background:#485460; }
+
+.container {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:15px;
+  padding:15px;
+}
+
+.featured {
+  grid-column: span 2;
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+}
+.featured img { width:100%; height:350px; object-fit:cover; }
+.featured-title {
+  position:absolute; bottom:20px; left:20px;
+  color:white; font-size:28px; font-weight:bold;
+  text-shadow:0 0 10px black;
+}
+
+.news-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.news-card {
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+  transition:0.3s;
+  cursor:pointer;
+}
+.news-card:hover { transform:scale(1.03); }
+.news-card img { width:100%; height:180px; object-fit:cover; }
+.news-content { padding:10px; }
+.news-title { font-weight:bold; }
+
+.sidebar { display:flex; flex-direction:column; gap:15px; }
+
+.trending-card {
+  display:flex;
+  gap:10px;
+  background:white;
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.trending-card img { width:80px; height:60px; object-fit:cover; }
+
+/* ARTICLE */
+#article-view {
+  display:none;
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:20px;
+}
+#article-view img { width:100%; max-height:400px; object-fit:cover; }
+
+.back-btn {
+  background:#0a3d62;
+  color:white;
+  padding:10px;
+  border:none;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+
+.meta { color:gray; font-size:14px; margin-bottom:10px; }
+.tags { margin-top:10px; color:#0a3d62; }
+
+/* MOBILE */
+@media(max-width:768px){
+  .container { grid-template-columns:1fr; }
+  .news-grid { grid-template-columns:1fr; }
+}
+
+.ticker {
+  background:red;
+  color:white;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  white-space:nowrap;
+  font-weight:bold;
+  border-top:3px solid darkred;
+  border-bottom:3px solid darkred;
+}
+
+/* FLASHING BREAKING LABEL */
+.breaking {
+  background:black;
+  color:red;
+  padding:8px 12px;
+  animation: flash 1s infinite;
+}
+
+@keyframes flash {
+  0% { opacity:1; }
+  50% { opacity:0.3; }
+  100% { opacity:1; }
+}
+
+/* MOVING TEXT */
+.ticker-text {
+  display:inline-block;
+  padding-left:100%;
+  animation: move 15s linear infinite;
+}
+
+@keyframes move {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-100%); }
+}
+</style>
+</head>
+<body>
+
+<header>PH NEWS TODAY</header>
+<div class="ticker">
+  <div class="breaking">🚨 BREAKING</div>
+  <div class="ticker-text" id="tickerText">
+    Loading latest headlines...
+  </div>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a onclick="loadCategory('all')">News</a>
+<a onclick="loadCategory('nation')">Nation</a>
+<a onclick="loadCategory('business')">Business</a>
+<a onclick="loadCategory('technology')">Technology</a>
+<a onclick="loadCategory('sports')">Sports</a>
+<a onclick="loadCategory('entertainment')">Entertainment</a>
+</nav>
+
+<div id="main-view" class="container"></div>
+
+<div id="article-view">
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+<h1 id="article-title"></h1>
+<div class="meta" id="article-meta"></div>
+<img id="article-img">
+<p id="article-content"></p>
+<div class="tags" id="article-tags"></div>
+</div>
+
+<script>
+
+const newsData = [
+
+{
+ title:"Fuel prices expected to increase next week",
+ category:"business",
+ author:"Juan Dela Cruz",
+ date:"Apr 10, 2026",
+ tags:"diesel, oil, fuel",
+ img:"https://images.unsplash.com/photo-1601597111158-2fceff292cdc",
+ content:`Motorists should brace for another round of fuel price hikes.
+
+Gasoline may increase by ₱2–₱3 per liter due to global oil demand.
+
+Transport groups warned of possible fare hikes.
+
+DOE assures monitoring of oil companies.`
+},
+
+{
+ title:"Transport strike affects commuters",
+ category:"nation",
+ author:"Maria Santos",
+ date:"Apr 10, 2026",
+ tags:"transport, strike",
+ img:"img20231120094259.jpg",
+ content:`Thousands stranded as transport groups staged a strike.
+
+Government deployed buses to assist commuters.
+
+Negotiations are ongoing.`
+},
+
+{
+ title:"Heavy rains expected due to LPA",
+ category:"nation",
+ author:"PAGASA",
+ date:"Apr 10, 2026",
+ tags:"weather, rain",
+ img:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21",
+ content:`Heavy rains expected due to low-pressure area.
+
+Flooding may occur in low areas.
+
+Residents urged to stay alert.`
+},
+
+{
+ title:"AI program launched in PH",
+ category:"technology",
+ author:"Carlo Reyes",
+ date:"Apr 9, 2026",
+ tags:"AI, tech",
+ img:"https://images.unsplash.com/photo-1677442136019-21780ecad995",
+ content:`Government launched AI initiative.
+
+Aims to improve public services.
+
+Boosts digital transformation.`
+},
+
+{
+ title:"Barangay finals excite fans",
+ category:"sports",
+ author:"Leo Cruz",
+ date:"Apr 9, 2026",
+ tags:"basketball",
+ img:"https://images.unsplash.com/photo-1517649763962-0c623066013b",
+ content:`Barangay finals draw huge crowd.
+
+Community engagement remains strong.`
+},
+
+{
+ title:"Filipino movie breaks records",
+ category:"entertainment",
+ author:"Ana Lopez",
+ date:"Apr 8, 2026",
+ tags:"film",
+ img:"https://images.unsplash.com/photo-1524985069026-dd778a71c7b4",
+ content:`Local film earns millions.
+
+Signals strong comeback for PH cinema.`
+},
+
+/* 🔥 NEW NEWS BELOW */
+
+{
+ title:"Inflation rate slightly increases in March",
+ category:"business",
+ author:"Rico Valdez",
+ date:"Apr 10, 2026",
+ tags:"inflation, economy",
+ img:"https://images.unsplash.com/photo-1554224155-6726b3ff858f",
+ content:`The Philippine Statistics Authority reported a slight increase in inflation.
+
+Food and transport costs contributed to the rise.
+
+Economists say the increase remains manageable.`
+},
+
+{
+ title:"New MRT line construction progresses",
+ category:"nation",
+ author:"Liza Ramos",
+ date:"Apr 9, 2026",
+ tags:"MRT, infrastructure",
+ img:"https://images.unsplash.com/photo-1509395176047-4a66953fd231",
+ content:`Construction of a new MRT line is underway.
+
+Officials say it will reduce traffic congestion.
+
+Completion is targeted within the next few years.`
+},
+
+{
+ title:"Esports tournament gains popularity",
+ category:"sports",
+ author:"Kevin Tan",
+ date:"Apr 9, 2026",
+ tags:"esports, gaming",
+ img:"seagameslisticle2019-12-1211-22-17_2020-01-18_14-36-03.jpg",
+ content:`Esports events attract thousands of viewers.
+
+Filipino teams dominate regional competitions.
+
+Industry continues to grow rapidly.`
+},
+
+{
+ title:"Local singer tops global charts",
+ category:"entertainment",
+ author:"Jessa Cruz",
+ date:"Apr 8, 2026",
+ tags:"music, celebrity",
+ img:"https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2",
+ content:`A Filipino artist reached international charts.
+
+Fans celebrate milestone achievement.
+
+Music industry gains global attention.`
+}
+
+];
+
+/* LOAD CATEGORY */
+function loadCategory(category){
+const container=document.getElementById('main-view');
+container.innerHTML='';
+
+const filtered=category==='all'?newsData:newsData.filter(n=>n.category===category);
+
+const featured=filtered[0];
+
+const f=document.createElement('div');
+f.className='featured';
+f.innerHTML=`<img src="${featured.img}"><div class="featured-title">${featured.title}</div>`;
+f.onclick=()=>showArticle(featured);
+container.appendChild(f);
+
+const grid=document.createElement('div');
+grid.className='news-grid';
+
+filtered.slice(1).forEach(news=>{
+const card=document.createElement('div');
+card.className='news-card';
+card.innerHTML=`<img src="${news.img}"><div class="news-content"><div class="news-title">${news.title}</div></div>`;
+card.onclick=()=>showArticle(news);
+grid.appendChild(card);
+});
+container.appendChild(grid);
+
+const sidebar=document.createElement('div');
+sidebar.className='sidebar';
+sidebar.innerHTML='<h3>🔥 Trending</h3>';
+
+newsData.forEach(n=>{
+const t=document.createElement('div');
+t.className='trending-card';
+t.innerHTML=`<img src="${n.img}"><div>${n.title}</div>`;
+t.onclick=()=>showArticle(n);
+sidebar.appendChild(t);
+});
+container.appendChild(sidebar);
+}
+
+/* SHOW ARTICLE */
+function showArticle(news){
+document.getElementById('main-view').style.display='none';
+document.getElementById('article-view').style.display='block';
+
+document.getElementById('article-title').innerText=news.title;
+document.getElementById('article-meta').innerText=`By ${news.author} | ${news.date}`;
+document.getElementById('article-img').src=news.img;
+document.getElementById('article-content').innerText=news.content;
+document.getElementById('article-tags').innerText="Tags: "+news.tags;
+}
+
+/* BACK */
+function goBack(){
+document.getElementById('article-view').style.display='none';
+document.getElementById('main-view').style.display='grid';
+}
+
+loadCategory('all');
+
+const headlines = [
+  "Fuel prices expected to increase nationwide",
+  "Heavy rains expected in Luzon areas",
+  "Government launches new transport project",
+  "Philippines reports economic growth",
+  "Breaking: New MRT line progress update"
+];
+
+let index = 0;
+
+function updateTicker(){
+  const ticker = document.getElementById("tickerText");
+  ticker.innerText = " " + headlines[index];
+
+  // sound alert (optional)
+  const beep = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+  beep.play();
+
+  index++;
+  if(index >= headlines.length) index = 0;
+}
+
+setInterval(updateTicker, 5000);
+updateTicker();
+
+</script>
+
+</body>
+</html>

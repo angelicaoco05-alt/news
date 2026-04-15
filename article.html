@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Article</title>
+
+<style>
+body{
+  background:#202124;
+  color:white;
+  font-family:Arial;
+  padding:20px;
+}
+a{color:red}
+</style>
+
+</head>
+
+<body>
+
+<a href="news.html">← Back</a>
+
+<div id="article"></div>
+
+<script>
+const newsData = [
+  {id:1,title:"Fuel prices may drop next week",content:"Full article content here..."},
+  {id:2,title:"AI changing the world",content:"Full article content here..."},
+  {id:3,title:"Basketball finals begin",content:"Full article content here..."},
+  {id:4,title:"New movie released",content:"Full article content here..."},
+  {id:5,title:"Weather update in PH",content:"Full article content here..."},
+  {id:6,title:"Tech companies booming",content:"Full article content here..."}
+];
+
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+
+const article = newsData.find(n => n.id === id);
+
+document.getElementById("article").innerHTML = article
+  ? `<h1>${article.title}</h1><p>${article.content}</p>`
+  : "<h2>Article not found</h2>";
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PH News Hub</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+    }
+
+    header {
+      background: #0a3d62;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+  
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .featured {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .featured img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    footer {
+      background: #0a3d62;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>PH News Hub</h1>
+  <p>Your Source of Latest Philippine News</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="collection.html">Our Collection</a>
+  <a href="mission.html">Mission & Vision</a>
+  <a href="news.html">News</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="testimonials.html">Testimonials</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="blog.html">Fragrance Blog</a>
+  <a href="faq.html">FAQs</a>
+  <a href="terms.html">Terms</a>
+  <a href="perfumer.html">Our Writers</a>
+</nav>
+
+<div class="container">
+
+  <!-- FEATURED NEWS -->
+  <div class="featured">
+    <h2>🔥 Featured Headline</h2>
+    <img src="58tgaio6c9ug1.webp" alt="Featured News">
+    <h3>Government Announces New Economic Plans</h3>
+    <p>
+      The Philippine government introduces new strategies to boost economic growth,
+      support small businesses, and create more job opportunities nationwide.
+    </p>
+  </div>
+
+  <!-- LATEST NEWS -->
+  <h2>📰 Latest News</h2>
+
+  <div class="news-grid">
+
+    <div class="card">
+      <img src="Typhoon_Man-yi_approaching_Philippines_on_November_15.png">
+      <h3>Typhoon Update</h3>
+      <p>Weather agencies monitor a new typhoon entering the Philippine Area of Responsibility.</p>
+    </div>
+
+    <div class="card">
+      <img src="jeepney-phase-out-transport-strike_2019-09-30_07-56-39.jpg">
+      <h3>Transport Strike</h3>
+      <p>Several transport groups announce a strike affecting commuters in Metro Manila.</p>
+    </div>
+
+    <div class="card">
+      <img src="viber_image_2020-11-19_13-49-43.jpg">
+      <h3>Education News</h3>
+      <p>DepEd rolls out new digital learning programs for public schools.</p>
+    </div>
+
+    <div class="card">
+      <img src="seagameslisticle2019-12-1211-22-17_2020-01-18_14-36-03.jpg">
+      <h3>Sports Update</h3>
+      <p>Philippine team wins gold in an international sports competition.</p>
+    </div>
+
+  </div>
+
+  <!-- TRENDING -->
+  <h2 style="margin-top:30px;">📊 Trending Topics</h2>
+
+  <div class="news-grid">
+
+    <div class="card">
+      <h3>Fuel Price Increase</h3>
+      <p>Oil companies announce another fuel price hike this week.</p>
+    </div>
+
+    <div class="card">
+      <h3>Celebrity News</h3>
+      <p>Popular Filipino celebrity trends online after viral interview.</p>
+    </div>
+
+    <div class="card">
+      <h3>Technology</h3>
+      <p>New internet improvements aim to boost connectivity nationwide.</p>
+    </div>
+
+    <div class="card">
+      <h3>Health Update</h3>
+      <p>DOH reminds public about safety and health awareness programs.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 PH News Hub | All Rights Reserved</p>
+</footer>
+<script>
+const API_KEY = "e22bfdcd4f2d4699b5dfaa542df94b9a";
+const API_URL = `https://newsapi.org/v2/top-headlines?country=ph&pageSize=8&apiKey=${API_KEY}`;
+
+fetch(API_URL)
+  .then(response => response.json())
+  .then(data => {
+    const articles = data.articles;
+
+    // FEATURED NEWS
+    document.querySelector(".featured h3").innerText = articles[0].title;
+    document.querySelector(".featured p").innerText =
+      articles[0].description || "Read full story for more details.";
+    document.querySelector(".featured img").src =
+      articles[0].urlToImage || "https://via.placeholder.com/800x400";
+
+    // LATEST NEWS GRID
+    const cards = document.querySelectorAll(".news-grid .card");
+
+    articles.slice(1, 5).forEach((article, index) => {
+      if (cards[index]) {
+        cards[index].querySelector("h3").innerText = article.title;
+        cards[index].querySelector("p").innerText =
+          article.description || "Click to read more.";
+        cards[index].querySelector("img").src =
+          article.urlToImage || "https://via.placeholder.com/400x250";
+      }
+    });
+  })
+  .catch(error => {
+    console.error("News API Error:", error);
+  });
+</script>
+
+</body>
+</html>

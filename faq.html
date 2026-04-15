@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FAQs - PH News Hub</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+  padding: 20px;
+  background: #eef2f7;
+}
+
+.faq {
+  background: white;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.question {
+  padding: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #0a3d62;
+  color: white;
+}
+
+.answer {
+  padding: 15px;
+  display: none;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>Frequently Asked Questions</h1>
+  <p>Answers to common questions</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="collection.html">Our Collection</a>
+  <a href="mission.html">Mission & Vision</a>
+   <a href="news.html">News</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="testimonials.html">Testimonials</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="blog.html">Blog</a>
+  <a href="faq.html">FAQs</a>
+  <a href="terms.html">Terms</a>
+  <a href="perfumer.html">Our Writers</a>
+</nav>
+
+<div class="container">
+
+  <div class="faq">
+    <div class="question" onclick="toggle(this)">What is PH News Hub?</div>
+    <div class="answer">PH News Hub is an online platform that provides the latest news and updates in the Philippines.</div>
+  </div>
+
+  <div class="faq">
+    <div class="question" onclick="toggle(this)">How often is the news updated?</div>
+    <div class="answer">We update our news regularly to ensure you get the latest and most accurate information.</div>
+  </div>
+
+  <div class="faq">
+    <div class="question" onclick="toggle(this)">Is the news reliable?</div>
+    <div class="answer">Yes, we aim to provide verified and accurate information from trusted sources.</div>
+  </div>
+
+  <div class="faq">
+    <div class="question" onclick="toggle(this)">Can I contact your team?</div>
+    <div class="answer">Yes, you can reach us through our Contact Us page anytime.</div>
+  </div>
+
+  <div class="faq">
+    <div class="question" onclick="toggle(this)">Is PH News Hub free to use?</div>
+    <div class="answer">Yes, our website is completely free for all users.</div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 PH News Hub</p>
+</footer>
+
+<script>
+function toggle(element) {
+  let answer = element.nextElementSibling;
+  answer.style.display = (answer.style.display === "block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
